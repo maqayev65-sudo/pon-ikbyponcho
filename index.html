@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Poncho stendi</title>
+<meta name="claude:search" content="Poncho restoran şəbəkəsinin yarmarka stendi üçün gündəlik uçot proqramı. Satış, xərc və maaşları günə görə qeyd edir, hər işçiyə verilən maaşı və aylıq xərcləri (arenda, kommunal, topdançı, Azərsun) ayrıca göstərir, günlər arasında hesabat verir, günlük və ümumi xalis qazancı göstərir. Kassa dəftəri və gündəlik hesabat tətbiqinə bənzəyir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f5f7;--surface:#fff;--ink:#1b1f33;--muted:#646a80;--line:#dfe2ea;--accent:#2b3a8c;--on-accent:#fff;--good:#1f7a4d;--bad:#b4472f;--field:#f4f5f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161f;--surface:#1d2030;--ink:#eceef6;--muted:#9aa0b8;--line:#2c3046;--accent:#8fa0ff;--on-accent:#10142b;--good:#5fd39a;--bad:#ff8f78;--field:#14161f}}
+:root[data-theme="dark"]{--bg:#14161f;--surface:#1d2030;--ink:#eceef6;--muted:#9aa0b8;--line:#2c3046;--accent:#8fa0ff;--on-accent:#10142b;--good:#5fd39a;--bad:#ff8f78;--field:#14161f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.stripe{height:14px;background:repeating-linear-gradient(90deg,#d94f3d 0 28px,#f2b632 28px 56px,#2f9e8f 56px 84px,#2b3a8c 84px 112px)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.1;margin:0 0 2px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 20px}
+h2{font-size:18px;margin:28px 0 10px}
+.daybar{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.daybar input{flex:1;min-width:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;color:var(--muted);font-size:14px}
+.kpi b{font-size:21px;font-variant-numeric:tabular-nums}
+.kpi.net{grid-column:1/-1;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.kpi.net span{color:inherit;opacity:.85}
+.kpi.net b{font-size:30px}
+.tabs{display:flex;gap:6px;margin:24px 0 12px}
+.tabs button{flex:1;padding:11px 0;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form .wide{grid-column:1/-1}
+.add{grid-column:1/-1;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:13px;font-weight:700}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.list .nm{flex:1;min-width:0}
+.list .nm small{display:block;color:var(--muted)}
+.list .am{font-weight:700;font-variant-numeric:tabular-nums}
+.del{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--muted)}
+.del[data-armed]{color:var(--bad);border-color:var(--bad)}
+.empty{color:var(--muted);padding:14px 4px}
+.wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:14px}
+tbody tr{cursor:pointer}
+tbody tr.sel{background:var(--field)}
+tfoot td{font-weight:700;border-bottom:0}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.open{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet[hidden]{display:none}
+.sheet .in{max-width:760px;margin:0 auto}
+.setup{display:grid;gap:8px;margin-bottom:14px}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.range label span{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+.wrap.s table{min-width:0}
+.tabs button{font-size:15px}
+.status{margin:0 0 12px;color:var(--muted)}
+.status.err{color:var(--bad)}
+#mig{margin:0 0 14px}
+.note{color:var(--muted);font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<main>
+<div class="top"><div><h1>Poncho stendi</h1>
+<p class="sub">Soyuq əllər isti ürəklər yarmarkası</p></div><button class="open" id="repOpen" type="button">Hesabat</button></div>
+
+<p class="status" id="st" role="status"></p>
+<div class="setup" id="setup" hidden>
+<p class="status">Verilənlər bazasının ayarlarını bir dəfə daxil edin.</p>
+<input id="suUrl" placeholder="Project URL (https://....supabase.co)">
+<input id="suKey" placeholder="Açıq açar (anon public / publishable)">
+<button class="add" id="suSave" type="button">Saxla</button>
+</div>
+
+<div class="daybar">
+<button class="nav" id="prev" aria-label="Əvvəlki gün">‹</button>
+<input type="date" id="day" aria-label="Gün" min="2026-12-01">
+<button class="nav" id="next" aria-label="Sonrakı gün">›</button>
+<button class="nav" id="today">Bu gün</button>
+</div>
+
+<div class="kpis">
+<div class="kpi"><span>Satış</span><b id="kS">0</b></div>
+<div class="kpi"><span>Xərc</span><b id="kE">0</b></div>
+<div class="kpi"><span>Maaş</span><b id="kP">0</b></div>
+<div class="kpi"><span>Əməliyyat sayı</span><b id="kN">0</b></div>
+<div class="kpi net"><span>Günün xalis qazancı (kart komissiyası çıxılıb)</span><b id="kNet">0</b></div>
+</div>
+
+<div class="tabs" role="tablist">
+<button role="tab" data-t="sale">Satış</button>
+<button role="tab" data-t="exp">Xərc</button>
+<button role="tab" data-t="pay">Maaş</button>
+<button role="tab" data-t="mon">Aylıq xərc</button>
+</div>
+
+<form id="f" autocomplete="off">
+<input class="wide" id="name" list="emps" required>
+<datalist id="emps"></datalist>
+<select id="sel"></select>
+<input id="amt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Məbləğ (₼)" required>
+<button class="add" id="addBtn" type="submit"></button>
+</form>
+
+<ul class="list" id="list"></ul>
+
+<h2>Məlumatı köçür</h2>
+<p class="note">Qeydləri başqa cihaza keçirmək üçün "Kodu göstər" düyməsinə basın, kodu kopyalayın, orada isə yapışdırıb "Kodu yüklə" düyməsinə basın.</p>
+<textarea id="code" rows="4" placeholder="Kod burada görünəcək"></textarea>
+<div class="range"><button class="nav" id="exp" type="button">Kodu göstər</button><button class="nav" id="imp" type="button">Kodu yüklə</button></div>
+<p class="note">Qeydlər internetdəki verilənlər bazasında saxlanılır və linki açan hər cihazda eyni görünür. Linki yalnız etibar etdiyiniz adamlara verin.</p>
+<button class="nav" id="suReset" type="button">Bağlantı ayarlarını dəyiş</button>
+</main>
+<div class="sheet" id="rep" hidden role="dialog" aria-modal="true" aria-label="Hesabat">
+<div class="in">
+<div class="top"><h1>Hesabat</h1><button class="nav" id="repClose" type="button">Bağla</button></div>
+<p class="sub">İstədiyiniz günlər arasını seçin.</p>
+
+<div class="range">
+<label><span>Başlanğıc</span><input type="date" id="from" min="2026-12-01"></label>
+<label><span>Son</span><input type="date" id="to" min="2026-12-01"></label>
+<button class="nav" id="all" type="button">Bütün günlər</button>
+<button class="nav" id="one" type="button">Seçilmiş gün</button>
+</div>
+<div class="kpis">
+<div class="kpi" style="grid-column:1/-1"><span>Ümumi satış</span><b id="rS">0</b></div>
+<div class="kpi"><span>Nağd satış</span><b id="rCash">0</b></div>
+<div class="kpi"><span>Kart satışı</span><b id="rCardS">0</b></div>
+<div class="kpi" id="rTrBox" hidden><span>Köçürmə ilə satış</span><b id="rTr">0</b></div>
+<div class="kpi"><span>Kart komissiyası (3.6%)</span><b id="rC">0</b></div>
+<div class="kpi"><span>Gündəlik xərc</span><b id="rE">0</b></div>
+<div class="kpi"><span>Aylıq xərclər</span><b id="rM">0</b></div>
+<div class="kpi"><span>Maaşlar</span><b id="rP">0</b></div>
+<div class="kpi net"><span>Ümumi qalan pul</span><b id="rNet">0</b></div>
+</div>
+
+<p class="note">Ümumi qalan pul = satış − kart komissiyası − gündəlik xərc − aylıq xərclər − maaşlar. Komissiya yalnız kartla olan satışdan hesablanır.</p>
+</div>
+</div>
+
+
+<script>
+(function(){
+var PRESET={u:'https://pasbekmtlnevvwlwrweu.supabase.co',k:'sb_publishable_bY91F468GfVeV6dPucPpCw_0QSL44Da'};
+var data=[],lastTab='',CK='poncho-cfg',cfg=null;
+var $=function(i){return document.getElementById(i)};
+function pad(n){return(n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function shift(s,n){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n);return iso(d)}
+function show(s){var p=s.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,/g,' ')+' ₼'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function status(t,err){var e=$('st');e.textContent=t||'';e.className='status'+(err?' err':'')}
+var MIN='2026-12-01',tab='sale';
+function clampD(d){return d<MIN?MIN:d}
+var day=clampD(iso(new Date())),rf=MIN,rt=day;
+var CFG={
+sale:{ph:'',btn:'Satışı əlavə et',empty:'Bu gün hələ satış yoxdur. Məbləği yazıb əlavə edin.',opts:['Nağd','Kart','Köçürmə']},
+exp:{ph:'Təsvir (məs. su, paketlər)',btn:'Xərci əlavə et',empty:'Bu gün hələ xərc yoxdur.',opts:['Mal alışı','Nəqliyyat','Reklam','Digər']},
+mon:{ph:'',btn:'Aylıq xərci əlavə et',empty:'Bu gün hələ aylıq xərc yazılmayıb.',opts:['Arenda','Kommunal','Topdançı','Azərsun Pastaçılıq','Azərsun']},
+pay:{ph:'İşçinin adı',btn:'Maaşı əlavə et',empty:'Bu gün hələ maaş yazılmayıb.',opts:['Nağd','Kart','Köçürmə']}
+};
+function sum(t,d){return data.reduce(function(a,x){return a+(x.type===t&&(!d||x.date===d)?x.amount:0)},0)}
+function inR(d){return d>=rf&&d<=rt}
+function rsum(t){return data.reduce(function(a,x){return a+(x.type===t&&inR(x.date)?x.amount:0)},0)}
+function card(f){return Math.round(data.reduce(function(a,x){return a+(x.type==='sale'&&x.cat==='Kart'&&f(x.date)?x.amount:0)},0)*3.6)/100}
+function commD(d){return card(function(v){return v===d})}
+function commR(){return card(inR)}
+function net(s,e,p){return s-e-p}
+function cls(n){return n<0?'neg':(n>0?'pos':'')}
+function api(method,path,body){
+var h={apikey:cfg.k,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'};
+if(!/^sb_/.test(cfg.k))h.Authorization='Bearer '+cfg.k;
+return fetch(cfg.u.replace(/\/+$/,'')+'/rest/v1/'+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return method==='GET'?r.json():null})}
+function clean(x){return{id:String(x.id),type:x.type,date:x.date,name:String(x.name||''),cat:String(x.cat||''),amount:+x.amount||0,ts:+x.ts||0}}
+function put(rec,id){
+id=id||('r'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36));
+var row={id:id,type:rec.type,date:rec.date,name:rec.name,cat:rec.cat,amount:rec.amount,ts:rec.ts};
+return api('POST','entries?on_conflict=id',row).then(function(){data=data.filter(function(x){return x.id!==id}).concat([clean(row)]);render()})}
+function del(id){return api('DELETE','entries?id=eq.'+encodeURIComponent(id)).then(function(){data=data.filter(function(x){return x.id!==id});render()})}
+function load(){
+if(!cfg)return Promise.resolve();
+var all=[];
+function page(off){return api('GET','entries?select=*&order=ts.asc&limit=1000&offset='+off).then(function(rows){all=all.concat(rows);if(rows.length===1000)return page(off+1000)})}
+return page(0).then(function(){data=all.filter(function(x){return x&&x.date&&CFG[x.type]}).map(clean);status('');render()}).catch(function(){status('Məlumatı oxumaq mümkün olmadı. İnterneti və ayarları yoxlayın.',true)})}
+function render(){
+$('day').value=day;
+var s=sum('sale',day),e=sum('exp',day),p=sum('pay',day);
+$('kS').textContent=fmt(s);$('kE').textContent=fmt(e);$('kP').textContent=fmt(p);
+$('kN').textContent=data.filter(function(x){return x.date===day}).length;
+$('kNet').textContent=fmt(s-commD(day)-e-p);
+document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===tab)});
+var c=CFG[tab];
+var nn=tab==='sale'||tab==='mon';$('name').hidden=nn;$('name').required=!nn;
+$('name').placeholder=c.ph;$('addBtn').textContent=c.btn;
+if(lastTab!==tab){
+$('sel').innerHTML=c.opts.map(function(o){return'<option>'+o+'</option>'}).join('');
+if(tab==='pay')$('name').setAttribute('list','emps');else $('name').removeAttribute('list');
+lastTab=tab}
+var rows=data.filter(function(x){return x.date===day&&x.type===tab}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});
+$('list').innerHTML=rows.length?rows.map(function(x){var nm=x.name||(x.type==='sale'?'Satış':x.cat),sm=(x.name||x.type==='sale')?x.cat:'Aylıq xərc';return'<li><div class="nm">'+esc(nm)+'<small>'+esc(sm)+'</small></div><span class="am">'+fmt(x.amount)+'</span><button class="del" data-id="'+esc(x.id)+'" type="button">Sil</button></li>'}).join(''):'<li class="empty">'+c.empty+'</li>';
+var RS=rsum('sale'),RE=rsum('exp'),RM=rsum('mon'),RP=rsum('pay');
+var RC=commR();
+function bycat(c){return data.reduce(function(a,x){return a+(x.type==='sale'&&x.cat===c&&inR(x.date)?x.amount:0)},0)}
+var RTr=bycat('Köçürmə');
+$('rCash').textContent=fmt(bycat('Nağd'));$('rCardS').textContent=fmt(bycat('Kart'));
+$('rTr').textContent=fmt(RTr);$('rTrBox').hidden=!RTr;
+$('rS').textContent=fmt(RS);$('rC').textContent=fmt(RC);$('rE').textContent=fmt(RE);$('rM').textContent=fmt(RM);$('rP').textContent=fmt(RP);
+$('rNet').textContent=fmt(RS-RC-RE-RM-RP);
+var all={};data.forEach(function(x){if(x.type==='pay'){var k=x.name.trim().toLowerCase();if(!all[k])all[k]=x.name.trim()}});
+$('emps').innerHTML=Object.keys(all).map(function(k){return'<option value="'+esc(all[k])+'">'}).join('');
+$('from').value=rf;$('to').value=rt;
+}
+document.querySelector('.tabs').addEventListener('click',function(e){var t=e.target.dataset.t;if(t){tab=t;render()}});
+$('f').addEventListener('submit',function(e){
+e.preventDefault();
+if(!cfg){status('Əvvəl bağlantı ayarlarını daxil edin.',true);return}
+var a=parseFloat($('amt').value);if(!(a>=0))return;
+var rec={type:tab,date:day,name:(tab==='sale'||tab==='mon')?'':$('name').value.trim(),cat:$('sel').value,amount:a,ts:Date.now()};
+var b=$('addBtn');b.disabled=true;
+put(rec).then(function(){status('');$('name').value='';$('amt').value='';$('amt').focus()}).catch(function(){status('Qeyd saxlanılmadı. İnterneti yoxlayın.',true)}).then(function(){b.disabled=false});
+});
+$('list').addEventListener('click',function(e){
+var b=e.target.closest('.del');if(!b)return;
+if(b.dataset.armed){del(b.dataset.id).catch(function(){status('Silmək mümkün olmadı. İnterneti yoxlayın.',true)})}
+else{b.dataset.armed='1';b.textContent='Əminsiniz?';setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='Sil'}},3000)}
+});
+$('from').addEventListener('change',function(){if(!this.value)return;rf=clampD(this.value);if(rt<rf)rt=rf;render()});
+$('to').addEventListener('change',function(){if(!this.value)return;rt=clampD(this.value);if(rf>rt)rf=rt;render()});
+$('all').onclick=function(){var m=clampD(iso(new Date()));data.forEach(function(x){if(x.date>m)m=x.date});rf=MIN;rt=m;render()};
+function openRep(){$('rep').hidden=false;document.body.style.overflow='hidden';render();$('rep').scrollTop=0}
+function closeRep(){$('rep').hidden=true;document.body.style.overflow=''}
+$('repOpen').onclick=openRep;$('repClose').onclick=closeRep;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rep').hidden)closeRep()});
+$('one').onclick=function(){rf=day;rt=day;render()};
+$('day').addEventListener('change',function(){if(this.value){day=clampD(this.value);render()}});
+$('prev').onclick=function(){var n=shift(day,-1);if(n>=MIN){day=n;render()}};
+$('next').onclick=function(){day=shift(day,1);render()};
+$('today').onclick=function(){day=clampD(iso(new Date()));render()};
+$('exp').onclick=function(){$('code').value=JSON.stringify(data.map(function(x){return{id:x.id,type:x.type,date:x.date,name:x.name,cat:x.cat,amount:x.amount,ts:x.ts}}));$('code').focus();$('code').select()};
+$('imp').onclick=function(){
+var arr;try{arr=JSON.parse($('code').value)}catch(e){arr=null}
+if(!Array.isArray(arr)){status('Kod oxunmadı. Kodu tam kopyaladığınızdan əmin olun.',true);return}
+var ok=arr.filter(function(x){return x&&CFG[x.type]&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')&&+x.amount>=0&&/^[A-Za-z0-9_-]{1,60}$/.test(String(x.id))});
+Promise.all(ok.map(function(x){var c=clean(x);var id=c.id;delete c.id;return put(c,id)})).then(function(){$('code').value='';status(ok.length+' qeyd yükləndi.')}).catch(function(){status('Yükləmə alınmadı.',true)});
+};
+render();
+status('Məlumat yüklənir…');
+function cfgLoad(){try{var c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.u&&c.k)return c}catch(e){}return null}
+cfg=(PRESET.u&&PRESET.k)?PRESET:cfgLoad();
+$('suSave').onclick=function(){
+var u=$('suUrl').value.trim(),k=$('suKey').value.trim();
+if(!/^https:\/\//.test(u)||!k){status('Hər iki xananı düzgün doldurun.',true);return}
+cfg={u:u,k:k};try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}
+$('setup').hidden=true;status('Məlumat yüklənir…');load()};
+$('suReset').onclick=function(){try{localStorage.removeItem(CK)}catch(e){}cfg=(PRESET.u&&PRESET.k)?PRESET:null;$('setup').hidden=!!cfg;status(cfg?'Quraşdırılmış ayarlar istifadə olunur.':'Ayarlar silindi.')};
+if(cfg){status('Məlumat yüklənir…');load()}else{$('setup').hidden=false;status('')}
+setInterval(function(){if(cfg&&!document.hidden)load()},15000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+})();
+</script>
+</body>
+</html>
